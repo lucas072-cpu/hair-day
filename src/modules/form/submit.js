@@ -2,6 +2,7 @@ import dayjs from "dayjs"
 
 
 const form = document.querySelector("form")
+const clientName = document.getElementById("client")
 const selectedDate = document.getElementById("date")
 
 // DATE atual para o input
@@ -17,5 +18,41 @@ selectedDate.min = inputToday
 form.onsubmit = (event) => {
     event.preventDefault()
 
-    console.log("ENVIADO!")
+    try {
+        // Recuperando o nomedo cliente.
+        const name = clientName.value.trim()
+        console.log(name)
+
+        if(!name){
+            return alert("Informe o nome do cliente!")
+        }
+
+        // Recupera o horário selecionado.
+        const hourSelected = document.querySelector(".hour-selected")
+        
+
+        // recuperando o horario selecionado
+        if (!hourSelected) {
+            return alert("Selecione a hora.")
+        }
+
+        // recuperar somente a hora
+        const [hour] = hourSelected.innerText.split(":")
+       
+        // Insere a hora na data
+        const when = dayjs(selectedDate.value).add(hour, "hour")
+        
+        // Gera um Id
+        const id = new Date().getTime()
+
+        console.log({
+            id,
+            name,
+            when,
+        })
+
+    } catch (error) {
+        alert("Não foi possível realizar o agendamento.")
+        console.log(error)
+    }
 }
