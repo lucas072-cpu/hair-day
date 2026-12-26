@@ -18,7 +18,7 @@ export async function scheduleDay(){
     // Exibe os agendamentos
 
 
-    hoursLoad({ date })
+    hoursLoad({ date, dailySchedules })
 
 
 
